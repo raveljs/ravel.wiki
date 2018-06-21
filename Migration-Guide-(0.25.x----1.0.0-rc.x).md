@@ -142,6 +142,47 @@ becomes
 app.registerProvider(MySQLProvider, 'mysql');
 ```
 
+## New Feature: @middleware
+
+Creating middleware in Ravel used to look something like this:
+
+```js
+const MyResource extends Resource {
+  constructor() {
+    super('/base/path');
+    this.myMiddleware = async (ctx, next) => { /* ... */ }
+  }
+
+  @before('myMiddleware')
+  async getAll(ctx) {
+    // ...
+  }
+}
+```
+
+While this worked, it often led to bloated constructors for `Routes` and `Resource` classes, and forced business logic to live there when it would have been better suited for definition in a `Module`. Ravel now includes the `@middleware` decorator to permit the definition of middleware in `Module`s:
+
+```js
+@Module('middleware')
+const MyMiddleware {
+  @middleware('my-middleware') // give it a name
+  async handler(ctx, next) {
+    // ...
+  }
+}
+
+// then
+
+@Resource('/base/path')
+const MyResource {
+  @before('my-middleware') // use it directly, by name, without injection!
+  async getAll(ctx) {
+    // ...
+  }
+}
+```
+
+
 ## New Feature: Environment Variable Support in .ravelrc.json
 
 You may now reference environment variables in `.ravelrc.json` and they will automatically be loaded from the environment during `app.init()`:
