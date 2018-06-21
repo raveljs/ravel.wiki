@@ -128,6 +128,31 @@ const app = new Ravel();
 app.load(MyModule);
 // ...
 
+## Registering Providers
+
+The original approach to provider registration is not very `eslint`-friendly, since it relies on instantiation side-effects. The new approach is better:
+
+```js
+new MySQLProvider(app, 'mysql');
+```
+
+becomes
+
+```js
+app.registerProvider(MySQLProvider, 'mysql');
+```
+
+## New Feature: Environment Variable Support in .ravelrc.json
+
+You may now reference environment variables in `.ravelrc.json` and they will automatically be loaded from the environment during `app.init()`:
+
+```js
+{
+  'redis host': '$REDIS_HOST',
+  // ... 
+}
+```
+
 ## Reduction of References to Koa
 
 - `app.set('koa public directory')` is now `app.set('public directory')`
