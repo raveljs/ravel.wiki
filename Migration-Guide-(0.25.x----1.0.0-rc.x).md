@@ -153,6 +153,27 @@ You may now reference environment variables in `.ravelrc.json` and they will aut
 }
 ```
 
+## Async Lifecycle
+
+Ravel lifecycle methods are now `async`, and require an IIFE until node adds top-level `async` support:
+
+```js
+(async () => {
+  await app.init();
+  await app.listen();
+  await app.close();
+})();
+```
+
+This has the added benefit of ensuring that lifecycle-decorated methods in `Module`s will finish before the next lifecycle event occurs. Declare your lifecycle-decorated methods `async` and be sure to `return` and/or `await` on `Promise`s whenever possible:
+
+```js
+@prelisten
+async handler () {
+  // do something async
+}
+```
+
 ## Reduction of References to Koa
 
 - `app.set('koa public directory')` is now `app.set('public directory')`
