@@ -118,6 +118,7 @@ Note that calling `app.scan()` on your entire tree of `Module`s, `Resources` and
 
 `app.load` is useful for testing:
 
+```
 const Ravel = require('ravel');
 const Module = Ravel.Module;
 @Module('name')
@@ -127,6 +128,7 @@ const app = new Ravel();
 // ...
 app.load(MyModule);
 // ...
+```
 
 ## Registering Providers
 
